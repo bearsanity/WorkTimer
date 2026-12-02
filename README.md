@@ -23,12 +23,14 @@ Other scripts:
 
 ## Deploy to GitHub Pages
 
-`.github/workflows/deploy.yml` builds the app and publishes `dist/` to GitHub Pages. It runs on
-every push to `main` and can also be started by hand from the Actions tab ("Run workflow").
-`vite.config.ts` uses `base: './'`, so the build works under any repository name.
+`.github/workflows/deploy.yml` builds the app and pushes the contents of `dist/` to the
+`gh-pages` branch on every push to `main` (it can also be started by hand from the Actions
+tab). `vite.config.ts` uses `base: './'`, so the build works under any repository name.
 
-One-time setup: in the repository, go to **Settings → Pages** and set **Source** to
-**GitHub Actions**. The site is then served at `https://<user>.github.io/<repo>/`.
+One-time setup: in **Settings → Pages**, set **Source** to **Deploy from a branch** and pick
+branch **`gh-pages`**, folder **`/ (root)`**. Don't point Pages at `main`: that branch holds
+the unbuilt source (`index.html` loads `/src/main.tsx`), so the page comes up blank.
+The site is served at `https://<user>.github.io/<repo>/`.
 
 ## How it works
 

@@ -37,6 +37,8 @@ The site is served at `https://<user>.github.io/<repo>/`.
 - **Start / Stop.** Stop adds a row to the history (newest first) and focuses that row's
   note field so you can type right away. **Reset** (enabled only while stopped) clears the
   display without touching the log.
+- **+1 min / −1 min** (while running) move the start time earlier or later, e.g. press +1 min
+  twice if you started two minutes late. The logged start time reflects the adjustment.
 - **Notes** save on blur or Enter. Escape reverts the edit.
 - **Delete** asks for a quick confirmation.
 - **Export CSV** downloads every row as Date, Start, End, Duration, Note.

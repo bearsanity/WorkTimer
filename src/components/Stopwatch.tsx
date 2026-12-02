@@ -8,9 +8,13 @@ interface StopwatchProps {
   onStart: () => void
   /** Called with the stop time; returns nothing. The parent logs the session. */
   onStop: (endedAt: number) => void
+  /** Shift the running start time so elapsed grows (positive) or shrinks (negative) by deltaMs. */
+  onAdjust: (deltaMs: number) => void
 }
 
-export function Stopwatch({ startedAt, onStart, onStop }: StopwatchProps) {
+const MINUTE = 60_000
+
+export function Stopwatch({ startedAt, onStart, onStop, onAdjust }: StopwatchProps) {
   const running = startedAt !== null
   const [now, setNow] = useState(() => Date.now())
   // Reading shown while stopped (the last run), until Reset clears it.
@@ -56,6 +60,28 @@ export function Stopwatch({ startedAt, onStart, onStop }: StopwatchProps) {
         <Text fontSize="sm" color="fg.muted" minH="5">
           {running ? 'Running… the session is logged when you stop.' : 'Stopped'}
         </Text>
+        <HStack gap="2">
+          <Button
+            onClick={() => onAdjust(-MINUTE)}
+            variant="outline"
+            size="sm"
+            disabled={!running || elapsed < MINUTE}
+            aria-label="Subtract one minute"
+            title="Subtract one minute"
+          >
+            −1 min
+          </Button>
+          <Button
+            onClick={() => onAdjust(MINUTE)}
+            variant="outline"
+            size="sm"
+            disabled={!running}
+            aria-label="Add one minute"
+            title="Add one minute (e.g. if you started late)"
+          >
+            +1 min
+          </Button>
+        </HStack>
         <HStack gap="3">
           <Button
             onClick={toggle}

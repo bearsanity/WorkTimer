@@ -36,6 +36,10 @@ export default function App() {
     setFocusId(entry.id)
   }
 
+  // Moving the start earlier adds time; later removes it (never past "now", so elapsed stays >= 0).
+  const adjust = (deltaMs: number) =>
+    setTimer((t) => (t ? { startedAt: Math.min(t.startedAt - deltaMs, Date.now()) } : t))
+
   const updateNote = (id: string, note: string) =>
     setEntries((prev) => prev.map((e) => (e.id === id ? { ...e, note } : e)))
 
@@ -52,7 +56,7 @@ export default function App() {
           </Heading>
           <ColorModeButton />
         </HStack>
-        <Stopwatch startedAt={timer?.startedAt ?? null} onStart={start} onStop={stop} />
+        <Stopwatch startedAt={timer?.startedAt ?? null} onStart={start} onStop={stop} onAdjust={adjust} />
         <HistoryTable
           entries={entries}
           focusId={focusId}

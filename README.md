@@ -21,6 +21,15 @@ Other scripts:
 | `npm run preview`   | Serve the production build                    |
 | `npm run lint`      | Lint with oxlint                              |
 
+## Deploy to GitHub Pages
+
+`.github/workflows/deploy.yml` builds the app and publishes `dist/` to GitHub Pages. It runs on
+every push to `main` and can also be started by hand from the Actions tab ("Run workflow").
+`vite.config.ts` uses `base: './'`, so the build works under any repository name.
+
+One-time setup: in the repository, go to **Settings → Pages** and set **Source** to
+**GitHub Actions**. The site is then served at `https://<user>.github.io/<repo>/`.
+
 ## How it works
 
 - **Start / Stop.** Stop adds a row to the history (newest first) and focuses that row's
